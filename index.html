@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><script id="vchk">(function(){var V='20261218211009';window.__BUILD=V;
+<html lang="vi"><head><script id="vchk">(function(){var V='20261218231125';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -727,8 +727,8 @@ function cnt(){const ks=KS(cur),d=ks.filter(isK).length,o=ks.filter(k=>isK(k)&&o
  $('#nx').style.display=LID.indexOf(cur)<LID.length-1?'':'none';tabs()}
 function mark(el,g){const m=document.createElement('span');m.className='mk '+(g?'y':'n');m.textContent=g?'✓':'✗';el.appendChild(m)}
 /* chỗ hiện đáp án của từng câu: trong dòng của câu, hoặc ngay dưới bảng / đoạn văn */
-const FB={};
-Object.keys(GR).forEach(k=>{const el=EL[GR[k][GR[k].length-1]].slice(-1)[0],h=el.matches('[data-pick]')?el.parentElement:el,li=h.closest('li'),d=document.createElement('div');d.hidden=true;FB[k]=d;
+const FBK={};
+Object.keys(GR).forEach(k=>{const el=EL[GR[k][GR[k].length-1]].slice(-1)[0],h=el.matches('[data-pick]')?el.parentElement:el,li=h.closest('li'),d=document.createElement('div');d.hidden=true;FBK[k]=d;
  if(li){li.appendChild(d);d.dataset.p=/[a-z]$/.test(k)&&$$('.ch',li).length>1?'Chỗ '+(k.charCodeAt(k.length-1)-96):'';return}
  const tw=h.closest('.tw');if(tw){const tr=h.closest('tr');let r=tr.nextElementSibling;
   if(!r||r.className!=='fbr'){r=document.createElement('tr');r.className='fbr';r.hidden=true;r.innerHTML=`<td colspan="${tr.cells.length}"><div class="fbs"></div></td>`;tr.after(r)}
@@ -749,7 +749,7 @@ function tryG(id){const k=K(id);if(!isK(k)&&!LISX.includes(k.split(':')[0]))grad
 function gradeK(k,force){const l=KL(k);if(isK(k)||(!force&&!GR[k].every(id=>has(l,id)&&String(ST[l].u[id]).trim())))return;ST[l].g[k]=1;save();record(k);draw(k);foot(k.split(':')[0]);cnt()}
 const optT=(id,v)=>{const e=EL[id].find(o=>+o.dataset.k===v),c=e&&e.closest('.ch');return c?e.textContent.replace(/[✓✗]/g,'').trim():ANS[id].opts[v]};
 const shown=(id,v)=>{const a=ANS[id];if(a.kind==='pick')return optT(id,v);if(!a.opts)return String(v).trim();const o=a.opts.find(o=>o[0]===v);return !o?v:EL[id][0].classList.contains('t')?o[1]:o[0].length<3&&o[1]!==o[0]&&!/^Photo/.test(o[1])?o[0]+' · '+o[1]:o[1]};
-function draw(k){const on=isK(k),f=FB[k];GR[k].forEach(id=>{const a=ANS[id],g=right(id),u=ST[IN[id]].u[id];EL[id].forEach(el=>{el.classList.remove('good','bad','miss');$$('.mk',el).forEach(m=>m.remove());
+function draw(k){const on=isK(k),f=FBK[k];GR[k].forEach(id=>{const a=ANS[id],g=right(id),u=ST[IN[id]].u[id];EL[id].forEach(el=>{el.classList.remove('good','bad','miss');$$('.mk',el).forEach(m=>m.remove());
    const i=el.querySelector('input,select'),b=el.querySelector('.chk');if(i){i.readOnly=on;if(i.tagName==='SELECT')i.disabled=on}if(b)b.hidden=on;if(!on)return;
    if(a.kind==='pick'){const n=+el.dataset.k;if(u===n){el.classList.add(g?'good':'bad');mark(el,g)}else if(n===a.a)el.classList.add('miss')}
    else{el.classList.add(g?'good':'bad');mark(el,g)}})});
